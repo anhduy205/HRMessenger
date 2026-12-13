@@ -1,0 +1,8 @@
+# =====================================================================
+# File mẫu cấu hình kết nối SQL Server cho HR Messenger Server
+# Hướng dẫn: Copy file này thành src/main/resources/db.properties
+# rồi thay YOUR_SA_PASSWORD bằng mật khẩu tài khoản sa trên máy của bạn.
+# =====================================================================
+db.url=jdbc:sqlserver://localhost:1433;databaseName=HRMessengerDB;encrypt=true;trustServerCertificate=true
+db.user=sa
+db.password=YOUR_SA_PASSWORD

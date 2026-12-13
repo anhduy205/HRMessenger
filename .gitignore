@@ -1,0 +1,39 @@
+# =====================================================================
+# Maven & Compiled Java Bytecode
+# =====================================================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# =====================================================================
+# Apache NetBeans & Other IDEs
+# =====================================================================
+nbactions.xml
+nb-configuration.xml
+nbproject/private/
+.nb-gradle/
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# =====================================================================
+# Sensitive Local Database Configuration (NEVER commit real passwords)
+# =====================================================================
+src/main/resources/db.properties
+db.properties
+!src/main/resources/db.properties.example
+
+# =====================================================================
+# OS & Logs
+# =====================================================================
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
