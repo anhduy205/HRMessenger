@@ -1,4 +1,4 @@
-package com.hrmessenger.client;
+package com.hrmessenger.client.ui;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import com.hrmessenger.common.Role;
@@ -8,14 +8,16 @@ import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Cấu hình giao diện FlatLaf Light và bảng màu chuẩn độ tương phản cao
- * theo tông xanh dương nhạt (#0284C7, #E0F2FE, #F8FAFC, #FFFFFF).
+ * Tiện ích cấu hình giao diện FlatLaf Light và bảng màu chuẩn độ tương phản cao
+ * (#0284C7, #E0F2FE, #F8FAFC, #FFFFFF). Được gọi trong initCustomUI() bên ngoài
+ * initComponents() để không xung đột với NetBeans GUI Builder (tab Design).
  */
-public final class ThemeConfig {
+public final class UiTheme {
 
     public static final Color PRIMARY_BLUE = new Color(0x02, 0x84, 0xC7);   // #0284C7
     public static final Color PRIMARY_DARK = new Color(0x03, 0x69, 0xA1);   // #0369A1
@@ -30,10 +32,9 @@ public final class ThemeConfig {
     public static final Color ONLINE_GREEN = new Color(0x16, 0xA3, 0x4A);   // #16A34A
     public static final Color OFFLINE_GRAY = new Color(0x94, 0xA3, 0xB8);   // #94A3B8
     public static final Color DANGER_RED = new Color(0xDC, 0x26, 0x26);     // #DC2626
-    public static final Color WARNING_AMBER = new Color(0xB4, 0x53, 0x09);  // #B45309
 
-    public static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 18);
-    public static final Font FONT_SUBTITLE = new Font("Segoe UI", Font.BOLD, 14);
+    public static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 16);
+    public static final Font FONT_SUBTITLE = new Font("Segoe UI", Font.BOLD, 13);
     public static final Font FONT_BODY = new Font("Segoe UI", Font.PLAIN, 13);
     public static final Font FONT_BOLD = new Font("Segoe UI", Font.BOLD, 13);
     public static final Font FONT_SMALL = new Font("Segoe UI", Font.PLAIN, 11);
@@ -42,18 +43,18 @@ public final class ThemeConfig {
 
     private static boolean initialized = false;
 
-    private ThemeConfig() {
+    private UiTheme() {
     }
 
-    public static synchronized void setupLookAndFeel() {
+    public static synchronized void setupFlatLaf() {
         if (initialized) {
             return;
         }
         try {
             FlatLightLaf.setup();
-            UIManager.put("Button.arc", 10);
-            UIManager.put("Component.arc", 10);
-            UIManager.put("TextComponent.arc", 10);
+            UIManager.put("Button.arc", 8);
+            UIManager.put("Component.arc", 8);
+            UIManager.put("TextComponent.arc", 8);
             UIManager.put("ScrollBar.width", 10);
             UIManager.put("ScrollBar.thumbArc", 999);
             UIManager.put("Component.focusWidth", 1);
@@ -63,8 +64,15 @@ public final class ThemeConfig {
         }
     }
 
-    public static JButton createPrimaryButton(String text) {
-        JButton btn = new JButton(text);
+    public static void styleCardPanel(JPanel panel, int padTop, int padLeft, int padBottom, int padRight) {
+        panel.setBackground(SURFACE_WHITE);
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDER_COLOR, 1, true),
+                new EmptyBorder(padTop, padLeft, padBottom, padRight)
+        ));
+    }
+
+    public static void stylePrimaryButton(JButton btn) {
         btn.setFont(FONT_BOLD);
         btn.setBackground(PRIMARY_BLUE);
         btn.setForeground(SURFACE_WHITE);
@@ -72,13 +80,11 @@ public final class ThemeConfig {
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btn.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(PRIMARY_DARK, 1, true),
-                new EmptyBorder(7, 14, 7, 14)
+                new EmptyBorder(6, 14, 6, 14)
         ));
-        return btn;
     }
 
-    public static JButton createSecondaryButton(String text) {
-        JButton btn = new JButton(text);
+    public static void styleSecondaryButton(JButton btn) {
         btn.setFont(FONT_BOLD);
         btn.setBackground(SKY_LIGHT);
         btn.setForeground(PRIMARY_DARK);
@@ -88,11 +94,9 @@ public final class ThemeConfig {
                 BorderFactory.createLineBorder(PRIMARY_BLUE, 1, true),
                 new EmptyBorder(6, 12, 6, 12)
         ));
-        return btn;
     }
 
-    public static JButton createNeutralButton(String text) {
-        JButton btn = new JButton(text);
+    public static void styleNeutralButton(JButton btn) {
         btn.setFont(FONT_BOLD);
         btn.setBackground(SURFACE_WHITE);
         btn.setForeground(TEXT_PRIMARY);
@@ -102,11 +106,9 @@ public final class ThemeConfig {
                 BorderFactory.createLineBorder(BORDER_COLOR, 1, true),
                 new EmptyBorder(6, 12, 6, 12)
         ));
-        return btn;
     }
 
-    public static JButton createDangerButton(String text) {
-        JButton btn = new JButton(text);
+    public static void styleDangerButton(JButton btn) {
         btn.setFont(FONT_BOLD);
         btn.setBackground(new Color(0xFE, 0xE2, 0xE2));
         btn.setForeground(DANGER_RED);
@@ -116,7 +118,6 @@ public final class ThemeConfig {
                 BorderFactory.createLineBorder(DANGER_RED, 1, true),
                 new EmptyBorder(6, 12, 6, 12)
         ));
-        return btn;
     }
 
     public static void styleRoleBadge(JLabel label, Role role) {
@@ -136,12 +137,12 @@ public final class ThemeConfig {
                 label.setForeground(PRIMARY_DARK);
             }
             case HR_STAFF -> {
-                label.setBackground(new Color(0xCC, 0xFB, 0xF1)); // Teal 100
-                label.setForeground(new Color(0x0F, 0x76, 0x6E)); // Teal 700
+                label.setBackground(new Color(0xCC, 0xFB, 0xF1));
+                label.setForeground(new Color(0x0F, 0x76, 0x6E));
             }
             case EMPLOYEE -> {
-                label.setBackground(new Color(0xF1, 0xF5, 0xF9)); // Slate 100
-                label.setForeground(new Color(0x33, 0x41, 0x55)); // Slate 700
+                label.setBackground(new Color(0xF1, 0xF5, 0xF9));
+                label.setForeground(new Color(0x33, 0x41, 0x55));
             }
         }
     }

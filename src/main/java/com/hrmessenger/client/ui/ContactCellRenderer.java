@@ -1,4 +1,4 @@
-package com.hrmessenger.client;
+package com.hrmessenger.client.ui;
 
 import com.hrmessenger.common.PermissionChecker;
 import com.hrmessenger.common.Role;
@@ -17,8 +17,8 @@ import javax.swing.ListCellRenderer;
 import javax.swing.border.EmptyBorder;
 
 /**
- * Custom ListCellRenderer hiển thị danh sách nhân sự trong MainChatFrame
- * kèm chấm xanh Online/Offline, phòng ban và badge vai trò (HR_MANAGER, HR_STAFF, EMPLOYEE).
+ * Custom ListCellRenderer gắn vào lstContacts trong initCustomUI() của FrmChat,
+ * hiển thị chấm xanh Online/Offline, phòng ban và badge vai trò RBAC.
  */
 public class ContactCellRenderer extends JPanel implements ListCellRenderer<UserDTO> {
 
@@ -32,22 +32,22 @@ public class ContactCellRenderer extends JPanel implements ListCellRenderer<User
 
     public ContactCellRenderer(Role viewerRole) {
         this.viewerRole = viewerRole;
-        setLayout(new BorderLayout(10, 4));
+        setLayout(new BorderLayout(8, 2));
 
         JPanel leftBox = new JPanel(new BorderLayout(8, 0));
         leftBox.setOpaque(false);
 
-        lblStatusDot.setFont(ThemeConfig.FONT_SUBTITLE);
+        lblStatusDot.setFont(UiTheme.FONT_SUBTITLE);
 
         JPanel textCol = new JPanel();
         textCol.setOpaque(false);
         textCol.setLayout(new BoxLayout(textCol, BoxLayout.Y_AXIS));
 
-        lblFullName.setFont(ThemeConfig.FONT_BOLD);
-        lblFullName.setForeground(ThemeConfig.TEXT_PRIMARY);
+        lblFullName.setFont(UiTheme.FONT_BOLD);
+        lblFullName.setForeground(UiTheme.TEXT_PRIMARY);
 
-        lblUsernameDept.setFont(ThemeConfig.FONT_SMALL);
-        lblUsernameDept.setForeground(ThemeConfig.TEXT_SECONDARY);
+        lblUsernameDept.setFont(UiTheme.FONT_SMALL);
+        lblUsernameDept.setForeground(UiTheme.TEXT_SECONDARY);
 
         textCol.add(lblFullName);
         textCol.add(Box.createVerticalStrut(2));
@@ -60,10 +60,10 @@ public class ContactCellRenderer extends JPanel implements ListCellRenderer<User
         rightCol.setOpaque(false);
 
         lblRbacTag.setOpaque(true);
-        lblRbacTag.setFont(ThemeConfig.FONT_SMALL);
-        lblRbacTag.setBorder(new EmptyBorder(2, 6, 2, 6));
+        lblRbacTag.setFont(UiTheme.FONT_SMALL);
+        lblRbacTag.setBorder(new EmptyBorder(2, 5, 2, 5));
         lblRbacTag.setBackground(new Color(0xFE, 0xE2, 0xE2));
-        lblRbacTag.setForeground(ThemeConfig.DANGER_RED);
+        lblRbacTag.setForeground(UiTheme.DANGER_RED);
 
         rightCol.add(lblRbacTag);
         rightCol.add(lblRoleBadge);
@@ -83,19 +83,19 @@ public class ContactCellRenderer extends JPanel implements ListCellRenderer<User
 
         if (!user.isActive()) {
             lblStatusDot.setText("✖");
-            lblStatusDot.setForeground(ThemeConfig.DANGER_RED);
+            lblStatusDot.setForeground(UiTheme.DANGER_RED);
             lblFullName.setText(user.getFullName() + " (Đã khóa)");
-            lblFullName.setForeground(ThemeConfig.TEXT_SECONDARY);
+            lblFullName.setForeground(UiTheme.TEXT_SECONDARY);
         } else if (user.isOnline()) {
             lblStatusDot.setText("●");
-            lblStatusDot.setForeground(ThemeConfig.ONLINE_GREEN);
+            lblStatusDot.setForeground(UiTheme.ONLINE_GREEN);
             lblFullName.setText(user.getFullName());
-            lblFullName.setForeground(ThemeConfig.TEXT_PRIMARY);
+            lblFullName.setForeground(UiTheme.TEXT_PRIMARY);
         } else {
             lblStatusDot.setText("●");
-            lblStatusDot.setForeground(ThemeConfig.OFFLINE_GRAY);
+            lblStatusDot.setForeground(UiTheme.OFFLINE_GRAY);
             lblFullName.setText(user.getFullName());
-            lblFullName.setForeground(ThemeConfig.TEXT_PRIMARY);
+            lblFullName.setForeground(UiTheme.TEXT_PRIMARY);
         }
 
         String onlineText = !user.isActive() ? "Bị khóa" : (user.isOnline() ? "Online" : "Offline");
@@ -103,7 +103,7 @@ public class ContactCellRenderer extends JPanel implements ListCellRenderer<User
                 ? user.getDepartment() : "Nhân sự";
         lblUsernameDept.setText("@" + user.getUsername() + " • " + dept + " • " + onlineText);
 
-        ThemeConfig.styleRoleBadge(lblRoleBadge, user.getRole());
+        UiTheme.styleRoleBadge(lblRoleBadge, user.getRole());
 
         if (!allowedByRbac) {
             lblRbacTag.setText("Hạn chế");
@@ -113,19 +113,18 @@ public class ContactCellRenderer extends JPanel implements ListCellRenderer<User
         }
 
         if (isSelected) {
-            setBackground(ThemeConfig.SKY_LIGHT);
+            setBackground(UiTheme.SKY_LIGHT);
             setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createMatteBorder(0, 4, 1, 0, ThemeConfig.PRIMARY_BLUE),
-                    new EmptyBorder(8, 8, 8, 10)
+                    BorderFactory.createMatteBorder(0, 4, 1, 0, UiTheme.PRIMARY_BLUE),
+                    new EmptyBorder(7, 8, 7, 8)
             ));
         } else {
-            setBackground(ThemeConfig.SURFACE_WHITE);
+            setBackground(UiTheme.SURFACE_WHITE);
             setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(0xE2, 0xE8, 0xF0)),
-                    new EmptyBorder(8, 12, 8, 10)
+                    new EmptyBorder(7, 12, 7, 8)
             ));
         }
-
         return this;
     }
 }
